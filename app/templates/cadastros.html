@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastros | Trading Manager</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/cadastros.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">TM</span><div><strong>TRADING</strong><small>MANAGER</small></div></div>
+    <div class="menu-label">GERENCIAMENTO</div>
+    <a class="menu-item" href="/">▦ &nbsp; Visão geral</a>
+    <a class="menu-item active" href="/cadastros">▤ &nbsp; Corretoras, contas e terminais</a>
+    <a class="menu-item disabled" href="#">⌁ &nbsp; Operações <em>em breve</em></a>
+    <a class="menu-item disabled" href="#">◉ &nbsp; Estratégias e EAs <em>em breve</em></a>
+    <div class="menu-label second">ANÁLISES</div>
+    <a class="menu-item disabled" href="#">↗ &nbsp; Performance <em>em breve</em></a>
+    <a class="menu-item disabled" href="#">◇ &nbsp; Gestão de risco <em>em breve</em></a>
+    <a class="menu-item disabled" href="#">▧ &nbsp; Relatórios <em>em breve</em></a>
+    <div class="sidebar-footer"><span class="online-dot"></span> Aplicação local <small>v0.2.0</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">CONFIGURAÇÃO DO AMBIENTE</div><h1>Corretoras, contas e terminais</h1></div>
+      <div class="top-right"><a class="back-link" href="/">← Visão geral</a><span class="avatar">TM</span></div>
+    </header>
+
+    <section class="intro-panel">
+      <h2>Gerencie suas conexões</h2>
+      <p>Cadastre primeiro a corretora, depois a conta de negociação e, por último, cada instalação do MetaTrader que enviará dados ao Trading Manager.</p>
+    </section>
+
+    <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+
+    <nav class="abas">
+      <button class="aba ativa" data-aba="corretoras">Corretoras <span id="total-corretoras">0</span></button>
+      <button class="aba" data-aba="contas">Contas <span id="total-contas">0</span></button>
+      <button class="aba" data-aba="terminais">Terminais <span id="total-terminais">0</span></button>
+    </nav>
+
+    <section class="conteudo-aba ativa" id="aba-corretoras">
+      <div class="duas-colunas">
+        <article class="panel formulario">
+          <h3>Nova corretora</h3>
+          <p>Cadastre a empresa que mantém sua conta de negociação.</p>
+          <form id="form-corretora">
+            <label>Nome da corretora *</label><input name="nome" required maxlength="120" placeholder="Ex.: HFM">
+            <label>País</label><input name="pais" maxlength="80" placeholder="Ex.: Chipre">
+            <label>Site</label><input name="site" maxlength="255" placeholder="https://">
+            <label>Observações</label><textarea name="observacoes" rows="3"></textarea>
+            <button class="botao-principal" type="submit">Cadastrar corretora</button>
+          </form>
+        </article>
+
+        <article class="panel lista">
+          <div class="titulo-lista"><div><h3>Corretoras cadastradas</h3><p>Você pode desativar sem excluir o histórico.</p></div></div>
+          <div id="lista-corretoras" class="itens-lista"><div class="vazio">Carregando...</div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="conteudo-aba" id="aba-contas">
+      <div class="duas-colunas">
+        <article class="panel formulario">
+          <h3>Nova conta</h3>
+          <p>Informe os dados da conta como aparecem no MetaTrader.</p>
+          <form id="form-conta">
+            <label>Corretora *</label><select name="corretora_id" id="conta-corretora" required><option value="">Selecione</option></select>
+            <label>Número da conta / login *</label><input name="numero_conta" required maxlength="80">
+            <label>Nome de exibição</label><input name="nome_exibicao" maxlength="120" placeholder="Ex.: HFM Principal">
+
+            <div class="linha-campos">
+              <div><label>Plataforma *</label><select name="plataforma" required><option value="MT4">MT4</option><option value="MT5">MT5</option></select></div>
+              <div><label>Tipo *</label><select name="tipo_conta" required><option value="Demo">Demo</option><option value="Real">Real</option><option value="Micro">Micro</option></select></div>
+            </div>
+
+            <div class="linha-campos">
+              <div><label>Moeda *</label><select name="moeda" required><option value="USD">USD</option><option value="USC">USC (centavos de USD)</option><option value="EUR">EUR</option><option value="BRL">BRL</option><option value="GBP">GBP</option><option value="JPY">JPY</option></select></div>
+              <div><label>Alavancagem</label><input name="alavancagem" maxlength="20" placeholder="Ex.: 1:500"></div>
+            </div>
+
+            <label for="conta-fator-escala">Fator de escala *</label>
+            <input
+              id="conta-fator-escala"
+              name="fator_escala"
+              type="number"
+              min="0.00000001"
+              max="9999999999"
+              step="0.00000001"
+              value="1"
+              required
+            >
+            <small>Use 1 para valores sem ajuste ou 0,01 para reduzir os valores recebidos a 1% da escala original. Exemplo: RoboForex Micro com snapshot em USD.</small>
+
+            <button class="botao-principal" type="submit">Cadastrar conta</button>
+          </form>
+        </article>
+
+        <article class="panel lista">
+          <div class="titulo-lista"><div><h3>Contas cadastradas</h3><p>O número da conta é exibido para identificação.</p></div></div>
+          <div id="lista-contas" class="itens-lista"><div class="vazio">Carregando...</div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="conteudo-aba" id="aba-terminais">
+      <div class="aviso-seguranca"><strong>Importante sobre o token:</strong> ao cadastrar um terminal, será gerado um segredo de acesso. Ele será mostrado uma única vez. Guarde-o em local seguro; não o envie em mensagens ou capturas de tela.</div>
+
+      <div class="duas-colunas">
+        <article class="panel formulario">
+          <h3>Novo terminal</h3>
+          <p>Cada instalação do MetaTrader deve ter seu próprio terminal cadastrado.</p>
+          <form id="form-terminal">
+            <label>Conta vinculada *</label><select name="conta_id" id="terminal-conta" required><option value="">Selecione</option></select>
+            <label>Nome do dispositivo *</label><input name="nome_dispositivo" required maxlength="120" placeholder="Ex.: PC Principal - HFM">
+            <label>Sistema operacional</label><select name="sistema_operacional"><option value="Windows 11">Windows 11</option><option value="Windows 10">Windows 10</option><option value="Linux/Wine">Linux/Wine</option><option value="VPS Windows">VPS Windows</option><option value="Outro">Outro</option></select>
+            <label>Versão do MetaTrader</label><input name="versao_terminal" maxlength="40" placeholder="Ex.: MT4 Build 1492">
+            <button class="botao-principal" type="submit">Cadastrar terminal e gerar token</button>
+          </form>
+        </article>
+
+        <article class="panel lista">
+          <div class="titulo-lista"><div><h3>Terminais cadastrados</h3><p>O segredo não é exibido nesta lista.</p></div></div>
+          <div id="lista-terminais" class="itens-lista"><div class="vazio">Carregando...</div></div>
+        </article>
+      </div>
+    </section>
+
+    <footer>Trading Manager v0.2.0 <span>Cadastros locais de corretoras, contas e terminais.</span></footer>
+  </main>
+
+  <dialog id="dialog-editar-conta" class="dialog-token">
+    <form id="form-editar-conta">
+      <button type="button" class="fechar-dialog" data-fechar-edicao aria-label="Fechar">×</button>
+
+      <h2>Editar conta</h2>
+      <p>Altere somente os dados permitidos. Os dados de identificação e a vinculação do terminal serão preservados.</p>
+
+      <label>Corretora</label>
+      <div class="campo-copia"><code id="edicao-corretora"></code></div>
+
+      <label>Número da conta / login</label>
+      <div class="campo-copia"><code id="edicao-login"></code></div>
+
+      <label>Plataforma</label>
+      <div class="campo-copia"><code id="edicao-plataforma"></code></div>
+
+      <label>UUID da conta (somente consulta)</label>
+      <div class="campo-copia"><code id="edicao-uuid"></code></div>
+
+      <div class="linha-campos">
+        <div>
+          <label for="edicao-nome">Nome de exibição</label>
+          <input id="edicao-nome" name="nome_exibicao" maxlength="120">
+        </div>
+        <div>
+          <label for="edicao-tipo">Tipo de conta *</label>
+          <select id="edicao-tipo" name="tipo_conta" required>
+            <option value="Demo">Demo</option>
+            <option value="Real">Real</option>
+            <option value="Micro">Micro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="linha-campos">
+        <div>
+          <label for="edicao-moeda">Moeda *</label>
+          <select id="edicao-moeda" name="moeda" required>
+            <option value="USD">USD</option>
+            <option value="USC">USC (centavos de USD)</option>
+            <option value="EUR">EUR</option>
+            <option value="BRL">BRL</option>
+            <option value="GBP">GBP</option>
+            <option value="JPY">JPY</option>
+          </select>
+        </div>
+        <div>
+          <label for="edicao-alavancagem">Alavancagem</label>
+          <input id="edicao-alavancagem" name="alavancagem" maxlength="20" placeholder="Ex.: 1:500">
+        </div>
+      </div>
+
+      <label for="edicao-fator-escala">Fator de escala *</label>
+      <input
+        id="edicao-fator-escala"
+        name="fator_escala"
+        type="number"
+        min="0.00000001"
+        max="9999999999"
+        step="0.00000001"
+        value="1"
+        required
+      >
+      <small>O fator ajusta a escala dos valores recebidos. Não altera a moeda da conta nem os registros históricos.</small>
+
+      <div class="linha-campos">
+        <button type="button" class="botao-secundario" data-fechar-edicao>Cancelar</button>
+        <button type="submit" class="botao-principal">Salvar alterações</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-token" class="dialog-token">
+    <form method="dialog"><button class="fechar-dialog" aria-label="Fechar">×</button></form>
+    <h2>Terminal cadastrado</h2>
+    <p>Copie e guarde o token agora. Por segurança, ele não poderá ser consultado novamente.</p>
+    <label>Identificador do terminal</label><div class="campo-copia"><code id="token-identificador"></code><button type="button" data-copiar="token-identificador">Copiar</button></div>
+    <label>Token de acesso (exibido uma única vez)</label><div class="campo-copia segredo"><code id="token-valor"></code><button type="button" data-copiar="token-valor">Copiar</button></div>
+    <p class="alerta-token">Não feche esta janela antes de guardar os dois valores.</p>
+    <form method="dialog"><button class="botao-principal">Já guardei os dados</button></form>
+  </dialog>
+
+  <script src="/static/js/cadastros.js"></script>
+</body>
+</html>

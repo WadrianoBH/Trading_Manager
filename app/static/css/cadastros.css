@@ -1,0 +1,34 @@
+.intro-panel{background:#111d2d;border:1px solid #203047;border-radius:10px;padding:20px 22px;margin-bottom:18px}
+.intro-panel h2{font-size:16px;margin:0 0 7px}.intro-panel p{font-size:11px;line-height:1.6;color:#91a0b4;margin:0;max-width:850px}
+.back-link{font-size:11px;color:#77d9b4;text-decoration:none}
+.abas{display:flex;gap:7px;border-bottom:1px solid #25354a;margin:18px 0 17px}
+.aba{background:transparent;border:0;color:#92a1b5;padding:12px 15px;font-size:11px;cursor:pointer;border-bottom:2px solid transparent}
+.aba.ativa{color:#72dfb5;border-color:#36c995}.aba span{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;margin-left:5px;border-radius:12px;background:#24354a;color:#c5d0dd;font-size:9px}
+.conteudo-aba{display:none}.conteudo-aba.ativa{display:block}
+.duas-colunas{display:grid;grid-template-columns:minmax(270px,.8fr) minmax(350px,1.2fr);gap:15px;align-items:start}
+.formulario,.lista{min-height:300px}.formulario h3,.lista h3{font-size:14px;margin:0 0 5px}.formulario>p,.lista p{font-size:10px;color:#8494a9;margin:0 0 17px;line-height:1.5}
+.formulario form{display:flex;flex-direction:column;gap:7px}.formulario label,.dialog-token label{font-size:10px;color:#aab8c9;margin-top:5px}
+.formulario input,.formulario select,.formulario textarea{width:100%;background:#0c1726;border:1px solid #2a3a50;border-radius:5px;padding:10px;color:#e7edf5;font:11px inherit;outline:none}
+.formulario input:focus,.formulario select:focus,.formulario textarea:focus{border-color:#36c995}
+.formulario select option{background:#111d2d}.formulario textarea{resize:vertical}
+.linha-campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.linha-campos>div{min-width:0}
+.botao-principal{background:#1caa80;color:white;border:0;border-radius:5px;padding:11px 14px;font-size:11px;font-weight:650;cursor:pointer;margin-top:12px}
+.botao-principal:hover{background:#168b69}.botao-secundario{background:#1b2a3d;color:#b8c7d8;border:1px solid #34475f;border-radius:5px;padding:6px 9px;font-size:9px;cursor:pointer;white-space:nowrap}
+.botao-secundario:hover{border-color:#69d6b0;color:#69d6b0}
+.titulo-lista{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.itens-lista{display:flex;flex-direction:column;gap:8px}
+.item-cadastro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#0d1929;border:1px solid #24354a;border-radius:7px}
+.item-cadastro strong,.item-cadastro small{display:block}.item-cadastro strong{font-size:11px;color:#e0e8f1;margin-bottom:5px}.item-cadastro small{font-size:9px;color:#8393a8;line-height:1.5}
+.item-cadastro .identificador{font-size:8px;overflow-wrap:anywhere;color:#60758e}
+.acoes-item{display:flex;align-items:center;gap:8px;flex-shrink:0}.situacao{font-size:9px}.situacao.ligada{color:#61d9a9}.situacao.desligada{color:#e2a66b}
+.vazio{padding:35px 10px;text-align:center;color:#71839a;font-size:11px}
+.mensagem{display:none;padding:11px 13px;border-radius:6px;margin:12px 0;font-size:11px}.mensagem.visivel{display:block}.mensagem.sucesso{background:#12372e;color:#8ce3bf;border:1px solid #28624e}.mensagem.erro{background:#3a2028;color:#ffc0c5;border:1px solid #713a46}
+.aviso-seguranca{padding:12px 15px;margin-bottom:15px;background:#332c1d;border:1px solid #65552f;border-radius:7px;color:#e8d49c;font-size:10px;line-height:1.6}.aviso-seguranca strong{color:#f3dfa5}
+.dialog-token{width:min(560px,calc(100% - 28px));background:#111d2d;color:#e7edf5;border:1px solid #38516d;border-radius:12px;padding:25px;box-shadow:0 20px 70px #0009}
+.dialog-token::backdrop{background:#020711c9}.dialog-token h2{font-size:18px;margin:0 0 8px}.dialog-token p{font-size:11px;color:#9aabc0;line-height:1.6}.dialog-token label{display:block;margin:16px 0 7px}
+.campo-copia{display:flex;align-items:center;gap:8px;background:#0b1523;border:1px solid #2b3c53;border-radius:6px;padding:8px}
+.campo-copia code{font-size:10px;overflow-wrap:anywhere;flex:1;color:#9ce5c6}.campo-copia button{background:#23364c;border:0;color:#dce7f3;border-radius:4px;padding:7px 9px;font-size:9px;cursor:pointer}
+.campo-copia.segredo{border-color:#a88743}.campo-copia.segredo code{color:#f0d58c}
+.dialog-token .alerta-token{color:#f0d58c}.fechar-dialog{float:right;background:none;border:0;color:#9cacbf;font-size:22px;cursor:pointer}
+@media(max-width:900px){.duas-colunas{grid-template-columns:1fr}.formulario,.lista{min-height:0}}
+@media(max-width:650px){.abas{overflow-x:auto}.aba{white-space:nowrap;padding:11px 9px}.linha-campos{grid-template-columns:1fr 1fr}.item-cadastro{align-items:flex-start;flex-direction:column}.acoes-item{width:100%;justify-content:space-between}.topbar{align-items:flex-start}.back-link{display:none}}

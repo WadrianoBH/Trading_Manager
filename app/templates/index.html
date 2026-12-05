@@ -1,0 +1,912 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ project_name }} | Painel</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">TM</span>
+      <div>
+        <strong>TRADING</strong>
+        <small>MANAGER</small>
+      </div>
+    </div>
+
+    <div class="menu-label">GERENCIAMENTO</div>
+
+    <a class="menu-item active" href="/" data-view="visao-geral">
+      ▦ &nbsp; Visão geral
+    </a>
+
+    <a class="menu-item" href="#monitoramento-diario" data-view="monitoramento-diario">
+      ◷ &nbsp; Monitoramento diário
+    </a>
+
+    <a class="menu-item" href="/cadastros">
+      ▤ &nbsp; Corretoras, contas e terminais
+    </a>
+
+    <a class="menu-item" href="#historico" data-view="historico">
+      ◷ &nbsp; Histórico
+    </a>
+
+    <a class="menu-item disabled" href="#">
+      ⌁ &nbsp; Operações <em>em breve</em>
+    </a>
+
+    <a class="menu-item disabled" href="#">
+      ◉ &nbsp; Estratégias e EAs <em>em breve</em>
+    </a>
+
+    <div class="menu-label second">ANÁLISES</div>
+
+    <a class="menu-item disabled" href="#">
+      ↗ &nbsp; Performance <em>em breve</em>
+    </a>
+
+    <a class="menu-item disabled" href="#">
+      ◇ &nbsp; Gestão de risco <em>em breve</em>
+    </a>
+
+    <a class="menu-item disabled" href="#">
+      ▧ &nbsp; Relatórios <em>em breve</em>
+    </a>
+
+    <div class="menu-label second">FINANCEIRO</div>
+
+    <a class="menu-item disabled" href="#">
+      ◈ &nbsp; Movimentações <em>em breve</em>
+    </a>
+
+    <a class="menu-item" href="#importacoes" data-view="importacoes">
+      ▣ &nbsp; Importações
+    </a>
+
+    <a class="menu-item disabled" href="#">
+      ◫ &nbsp; Impostos <em>futuro</em>
+    </a>
+
+    <div class="sidebar-footer">
+      <span class="online-dot"></span>
+      Aplicação local
+      <small>v{{ version }}</small>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">CENTRAL DE CONTROLE</div>
+        <h1 id="titulo-pagina" data-page-title="Visão geral">
+          Visão geral
+        </h1>
+      </div>
+
+      <div class="top-right">
+        <span class="local-tag">● AMBIENTE LOCAL</span>
+        <span class="avatar">TM</span>
+      </div>
+    </header>
+
+    <!-- VISÃO GERAL -->
+    <div id="visao-geral" class="page-view active">
+
+      <section class="welcome">
+        <div>
+          <div class="eyebrow light">CENTRAL DE OPERAÇÕES FOREX</div>
+          <h2>Seu trading, em um só lugar.</h2>
+          <p>
+            Acompanhe o patrimônio, os resultados e a comunicação
+            das suas contas MT4 e MT5 em tempo real.
+          </p>
+        </div>
+        <div class="welcome-icon">⌁</div>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <h3>Resumo das contas</h3>
+          <p id="painel-atualizacao">Aguardando primeira atualização.</p>
+        </div>
+        <span class="period" id="painel-status">CONECTANDO</span>
+      </section>
+
+      <section class="cards">
+        <article class="metric">
+          <div class="metric-label">PATRIMÔNIO</div>
+          <div class="metric-value" id="total-patrimonio">—</div>
+          <div class="metric-note" id="nota-patrimonio">
+            Aguardando dados financeiros
+          </div>
+        </article>
+
+        <article class="metric">
+          <div class="metric-label">LUCRO / PREJUÍZO FLUTUANTE</div>
+          <div class="metric-value" id="total-flutuante">—</div>
+          <div class="metric-note" id="nota-flutuante">
+            Resultado das posições abertas
+          </div>
+        </article>
+
+        <article class="metric">
+          <div class="metric-label">CONTAS CONECTADAS</div>
+          <div class="metric-value" id="contas-conectadas">
+            0 <small>/ 0</small>
+          </div>
+          <div class="metric-note">Comunicação recente</div>
+        </article>
+
+        <article class="metric">
+          <div class="metric-label">TERMINAIS ONLINE</div>
+          <div class="metric-value" id="terminais-online">0</div>
+          <div class="metric-note">MT4 e MT5</div>
+        </article>
+      </section>
+
+      <section class="panel currency-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Resumo financeiro por moeda</h3>
+            <p>
+              Valores agrupados pela moeda efetivamente recebida de cada conta.
+            </p>
+          </div>
+          <span class="chart-symbol">◇</span>
+        </div>
+
+        <div class="table-container">
+          <table class="accounts-table currency-table">
+            <thead>
+              <tr>
+                <th>Moeda</th>
+                <th>Saldo consolidado</th>
+                <th>Patrimônio consolidado</th>
+                <th>Resultado flutuante</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-totais-moeda">
+              <tr>
+                <td colspan="4" class="table-empty">
+                  Aguardando dados financeiros...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="currency-note">
+          Os valores são apresentados nas moedas originais, sem conversão
+          ou mistura entre moedas diferentes.
+        </div>
+      </section>
+
+      <section class="performance-grid">
+        <article class="panel performance-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Resultado flutuante por conta</h3>
+              <p>Comparativo das posições abertas em cada conta.</p>
+            </div>
+            <span class="chart-symbol">↗</span>
+          </div>
+
+          <div id="resultado-contas" class="performance-list">
+            <div class="performance-empty">
+              Aguardando dados das contas...
+            </div>
+          </div>
+        </article>
+
+        <article class="panel performance-panel broker-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Resultado por corretora</h3>
+              <p>Consolidado por corretora, mantendo cada moeda separada.</p>
+            </div>
+            <span class="chart-symbol">◇</span>
+          </div>
+
+          <div id="resultado-corretoras" class="performance-list">
+            <div class="performance-empty">
+              Aguardando dados das contas...
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel accounts-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Contas monitoradas</h3>
+            <p>Últimos dados financeiros recebidos dos terminais.</p>
+          </div>
+          <span class="chart-symbol">▤</span>
+        </div>
+
+        <div class="table-container">
+          <table class="accounts-table">
+            <thead>
+              <tr>
+                <th>Corretora / Conta</th>
+                <th>Plataforma</th>
+                <th>Saldo</th>
+                <th>Patrimônio</th>
+                <th>Resultado flutuante</th>
+                <th>Conexão</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-contas">
+              <tr>
+                <td colspan="6" class="table-empty">
+                  Aguardando dados das contas...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel evolution-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Evolução patrimonial</h3>
+              <p>
+                Histórico de saldo, patrimônio e resultado flutuante das contas.
+              </p>
+            </div>
+            <span class="chart-symbol">↗</span>
+          </div>
+
+          <div class="evolution-controls">
+            <div class="evolution-periods" id="evolucao-periodos">
+              <button type="button" class="evolution-period active" data-periodo="24h">
+                24 horas
+              </button>
+              <button type="button" class="evolution-period" data-periodo="7d">
+                7 dias
+              </button>
+              <button type="button" class="evolution-period" data-periodo="30d">
+                30 dias
+              </button>
+              <button type="button" class="evolution-period" data-periodo="90d">
+                90 dias
+              </button>
+            </div>
+
+            <div class="evolution-currency">
+              <label for="evolucao-moeda">Moeda:</label>
+              <select id="evolucao-moeda">
+                <option value="">Carregando...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="evolution-legend">
+            <span class="legend-item">
+              <i class="legend-color legend-saldo"></i>
+              Saldo
+            </span>
+            <span class="legend-item">
+              <i class="legend-color legend-patrimonio"></i>
+              Patrimônio
+            </span>
+            <span class="legend-item">
+              <i class="legend-color legend-flutuante"></i>
+              Resultado flutuante
+            </span>
+          </div>
+
+          <div class="evolution-chart-container">
+            <canvas id="evolucao-grafico">
+              Seu navegador não oferece suporte à exibição de gráficos.
+            </canvas>
+
+            <div id="evolucao-carregamento" class="evolution-message">
+              Carregando histórico patrimonial...
+            </div>
+          </div>
+
+          <div class="evolution-footer">
+            <span id="evolucao-informacao">
+              Aguardando dados históricos...
+            </span>
+            <span id="evolucao-atualizacao"></span>
+          </div>
+        </article>
+
+        <article class="panel status-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Status do sistema</h3>
+              <p>Verificação da estrutura operacional.</p>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span>Aplicação FastAPI</span>
+            <b class="status-ok">● Online</b>
+          </div>
+
+          <div class="status-row">
+            <span>Banco PostgreSQL</span>
+            <b id="db-status" class="status-wait">● Verificando</b>
+          </div>
+
+          <div class="status-row">
+            <span>Conector MT4</span>
+            <b id="mt4-status" class="status-muted">● Aguardando</b>
+          </div>
+
+          <div class="status-row">
+            <span>Conector MT5</span>
+            <b id="mt5-status" class="status-muted">● Aguardando</b>
+          </div>
+
+          <div class="status-row">
+            <span>Recepção de dados</span>
+            <b id="recepcao-status" class="status-muted">● Aguardando</b>
+          </div>
+
+          <button id="refresh-status" class="refresh-button">
+            Atualizar diagnóstico
+          </button>
+        </article>
+      </section>
+
+    </div>
+
+    <!-- MONITORAMENTO DIÁRIO -->
+    <div id="monitoramento-diario" class="page-view" hidden>
+
+      <section class="welcome history-welcome">
+        <div>
+          <div class="eyebrow light">ACOMPANHAMENTO FINANCEIRO</div>
+          <h2>Monitoramento diário.</h2>
+          <p>
+            Acompanhe a variação de saldo e patrimônio das contas
+            monitoradas, comparando o primeiro e o último snapshot
+            registrado na data selecionada.
+          </p>
+        </div>
+        <div class="welcome-icon">◷</div>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <h3>Resumo do dia</h3>
+          <p>Valores apresentados na moeda original de cada conta.</p>
+        </div>
+        <div class="daily-controls">
+          <label for="painel-diario-data">Data de referência</label>
+          <input type="date" id="painel-diario-data">
+          <button type="button" id="painel-diario-atualizar">
+            Atualizar dados
+          </button>
+        </div>
+      </section>
+
+      <div id="painel-diario-status" role="status" aria-live="polite">
+        Aguardando consulta dos snapshots...
+      </div>
+
+      <section class="panel daily-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Resultado por corretora e moeda</h3>
+            <p>Variação diária das contas com valores comparáveis.</p>
+          </div>
+          <span class="chart-symbol">◇</span>
+        </div>
+        <div id="painel-diario-corretoras">
+          <div class="performance-empty">Aguardando dados do monitoramento diário...</div>
+        </div>
+      </section>
+
+      <section class="panel daily-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Detalhamento por conta</h3>
+            <p>Comparação entre o primeiro e o último snapshot do dia.</p>
+          </div>
+          <span class="chart-symbol">▤</span>
+        </div>
+
+        <div class="table-container">
+          <table class="accounts-table daily-accounts-table">
+            <thead>
+              <tr>
+                <th>Conta</th>
+                <th>Plataforma</th>
+                <th>Moeda</th>
+                <th>Saldo inicial</th>
+                <th>Saldo final</th>
+                <th>Variação do saldo</th>
+                <th>Patrimônio inicial</th>
+                <th>Patrimônio final</th>
+                <th>Variação do patrimônio</th>
+                <th>Lucro flutuante</th>
+              </tr>
+            </thead>
+            <tbody id="painel-diario-contas">
+              <tr>
+                <td colspan="10" class="table-empty">
+                  Aguardando dados do monitoramento diário...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div id="historico" class="page-view" hidden>
+
+      <section class="welcome history-welcome">
+        <div>
+          <div class="eyebrow light">CENTRAL DE DADOS HISTÓRICOS</div>
+          <h2>Histórico do trading.</h2>
+          <p>
+            Consulte os resultados das operações importadas,
+            acompanhe o desempenho realizado e tenha acesso aos
+            registros históricos das suas contas.
+          </p>
+        </div>
+        <div class="welcome-icon">◷</div>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <h3>Resultados históricos</h3>
+          <p>
+            Resultados calculados diretamente sobre as operações fechadas
+            registradas nas contas.
+          </p>
+        </div>
+        <span class="period">DADOS FINANCEIROS</span>
+      </section>
+
+      <!-- RESULTADO FINANCEIRO -->
+      <section class="panel historical-result-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Resultado financeiro das operações</h3>
+            <p>
+              Resultado histórico das operações fechadas, com
+              conversão para USD somente quando existe fator conhecido.
+            </p>
+          </div>
+          <span class="chart-symbol">↗</span>
+        </div>
+
+        <div class="historical-result-summary">
+          <article class="metric historical-main-metric">
+            <div class="metric-label">RESULTADO LÍQUIDO CONSOLIDADO</div>
+            <div class="metric-value" id="resultado-historico-usd">—</div>
+            <div class="metric-note">
+              Consolidado em dólar americano (USD), quando conversível
+            </div>
+          </article>
+
+          <article class="metric">
+            <div class="metric-label">LUCRO BRUTO</div>
+            <div class="metric-value" id="resultado-historico-bruto">—</div>
+            <div class="metric-note">
+              Após aplicação dos fatores de escala
+            </div>
+          </article>
+
+          <article class="metric">
+            <div class="metric-label">COMISSÕES</div>
+            <div class="metric-value" id="resultado-historico-comissoes">—</div>
+            <div class="metric-note">Consolidado na moeda principal</div>
+          </article>
+
+          <article class="metric">
+            <div class="metric-label">SWAP</div>
+            <div class="metric-value" id="resultado-historico-swap">—</div>
+            <div class="metric-note">Consolidado na moeda principal</div>
+          </article>
+        </div>
+
+        <div class="historical-result-information">
+          <div class="historical-result-counter">
+            <span class="historical-counter-label">OPERAÇÕES CONSIDERADAS</span>
+            <strong id="resultado-historico-quantidade">—</strong>
+          </div>
+
+          <div class="historical-result-counter">
+            <span class="historical-counter-label">CONTAS COM HISTÓRICO</span>
+            <strong id="resultado-historico-contas">—</strong>
+          </div>
+
+          <div class="historical-result-update" id="resultado-historico-atualizacao">
+            Aguardando consulta financeira...
+          </div>
+        </div>
+
+        <div class="panel-subhead">
+          <div>
+            <h4>Resultado por conta</h4>
+            <p>
+              Valores na moeda original e equivalência em USD quando disponível.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="accounts-table historical-result-table">
+            <thead>
+              <tr>
+                <th>Conta</th>
+                <th>Plataforma</th>
+                <th>Moeda</th>
+                <th>Operações</th>
+                <th>Lucro bruto</th>
+                <th>Comissões</th>
+                <th>Swap</th>
+                <th>Resultado líquido</th>
+                <th>Equivalente USD</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-resultado-historico">
+              <tr>
+                <td colspan="9" class="table-empty">
+                  Aguardando resultado financeiro...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="currency-note">
+          O resultado considera operações fechadas registradas diretamente
+          na tabela financeira de operações. Negócios, ordens e movimentações
+          de capital não são somados novamente.
+        </div>
+      </section>
+
+      <!-- OUTROS REGISTROS HISTÓRICOS -->
+      <section class="panel history-placeholder-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Outros registros históricos</h3>
+            <p>
+              Esta área receberá gradualmente as demais consultas históricas.
+            </p>
+          </div>
+          <span class="chart-symbol">▤</span>
+        </div>
+
+        <div class="history-placeholder-grid">
+          <article class="history-placeholder-item">
+            <span class="history-placeholder-icon">↗</span>
+            <div>
+              <strong>Operações fechadas</strong>
+              <p>Consulta detalhada das operações por conta, ativo e período.</p>
+              <small>EM DESENVOLVIMENTO</small>
+            </div>
+          </article>
+
+          <article class="history-placeholder-item">
+            <span class="history-placeholder-icon">▤</span>
+            <div>
+              <strong>Negócios e execuções</strong>
+              <p>Detalhamento das execuções registradas pelas plataformas.</p>
+              <small>EM DESENVOLVIMENTO</small>
+            </div>
+          </article>
+
+          <article class="history-placeholder-item">
+            <span class="history-placeholder-icon">☷</span>
+            <div>
+              <strong>Ordens históricas</strong>
+              <p>Consulta de ordens, alterações e estados registrados.</p>
+              <small>EM DESENVOLVIMENTO</small>
+            </div>
+          </article>
+
+          <article class="history-placeholder-item">
+            <span class="history-placeholder-icon">◇</span>
+            <div>
+              <strong>Movimentações financeiras</strong>
+              <p>Depósitos, saques e transferências das contas.</p>
+              <small>EM DESENVOLVIMENTO</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- IMPORTAÇÕES -->
+    <div id="importacoes" class="page-view" hidden>
+
+      <section class="welcome history-welcome">
+        <div>
+          <div class="eyebrow light">CONVERSÃO DE HISTÓRICOS</div>
+          <h2>Converter relatório MetaTrader.</h2>
+          <p>
+            Selecione um relatório histórico exportado pelo MT4 ou MT5
+            e gere o arquivo CSV no modelo universal do Trading Manager.
+          </p>
+        </div>
+        <div class="welcome-icon">⇩</div>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <h3>Gerar CSV universal</h3>
+          <p>Compatível com relatórios .htm e .html do MetaTrader 4 e 5.</p>
+        </div>
+        <span class="period">CONVERSÃO HTML → CSV</span>
+      </section>
+
+      <section class="panel csv-import-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Selecionar relatório histórico</h3>
+            <p>
+              O sistema interpreta o relatório e gera automaticamente
+              os 19 campos do modelo universal.
+            </p>
+          </div>
+          <span class="chart-symbol">⇩</span>
+        </div>
+
+        <div class="csv-import-controls">
+          <div class="csv-file-field">
+            <label for="relatorio-html-arquivo">
+              Relatório do MetaTrader
+            </label>
+            <input
+              type="file"
+              id="relatorio-html-arquivo"
+              name="arquivo"
+              accept=".htm,.html,text/html"
+            >
+            <small id="relatorio-html-arquivo-info">
+              Nenhum arquivo selecionado.
+            </small>
+          </div>
+
+          <div class="csv-import-actions">
+            <button
+              type="button"
+              id="relatorio-html-converter"
+              class="refresh-button"
+              disabled
+            >
+              Gerar e baixar CSV
+            </button>
+
+            <button
+              type="button"
+              id="relatorio-html-limpar"
+              class="refresh-button"
+            >
+              Limpar
+            </button>
+          </div>
+        </div>
+
+        <div class="csv-import-note">
+          O relatório original não será alterado. A conversão gera um CSV
+          independente, que poderá ser utilizado posteriormente na
+          importação genérica.
+        </div>
+
+        <div
+          id="relatorio-html-mensagem"
+          class="csv-message"
+          role="status"
+          aria-live="polite"
+        >
+          Selecione um relatório HTML do MetaTrader 4 ou 5.
+        </div>
+      </section>
+
+      <section class="welcome history-welcome">
+        <div>
+          <div class="eyebrow light">IMPORTAÇÃO DE DADOS FINANCEIROS</div>
+          <h2>Importação CSV genérica.</h2>
+          <p>
+            Analise arquivos CSV no modelo universal do Trading Manager,
+            identifique operações e movimentações e confira as contas
+            reconhecidas antes de qualquer etapa de gravação.
+          </p>
+        </div>
+        <div class="welcome-icon">▦</div>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <h3>Analisar arquivo</h3>
+          <p>Selecione um CSV com os 19 campos do modelo universal.</p>
+        </div>
+        <span class="period">MODO SOMENTE LEITURA</span>
+      </section>
+
+      <section class="panel csv-import-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Novo arquivo CSV</h3>
+            <p>
+              O sistema detecta codificação, separador, registros e contas automaticamente.
+            </p>
+          </div>
+          <span class="chart-symbol">＋</span>
+        </div>
+
+        <div class="csv-import-controls">
+          <div class="csv-file-field">
+            <label for="csv-generico-arquivo">Arquivo CSV</label>
+            <input
+              type="file"
+              id="csv-generico-arquivo"
+              name="arquivo"
+              accept=".csv,text/csv"
+            >
+            <small id="csv-generico-arquivo-info">
+              Nenhum arquivo selecionado. Limite: 15 MB.
+            </small>
+          </div>
+          <div class="csv-import-actions">
+            <button
+              type="button"
+              id="csv-generico-analisar"
+              class="refresh-button"
+              disabled
+            >
+              Analisar CSV
+            </button>
+            <button
+              type="button"
+              id="csv-generico-limpar"
+              class="refresh-button"
+            >
+              Limpar
+            </button>
+          </div>
+        </div>
+
+        <div class="csv-import-note">
+          A conta é identificada automaticamente pelo número informado em cada linha.
+          Correspondências ambíguas ou não encontradas serão destacadas na análise.
+          Nenhum dado será gravado, alterado ou excluído no banco nesta etapa.
+        </div>
+
+        <div
+          id="csv-generico-mensagem"
+          class="csv-message"
+          role="status"
+          aria-live="polite"
+        >
+          Selecione um arquivo CSV para iniciar a análise.
+        </div>
+      </section>
+
+      <section id="csv-generico-resultado" class="csv-result-area" hidden>
+        <section class="section-head csv-result-heading">
+          <div>
+            <h3>Resultado da análise</h3>
+            <p id="csv-generico-resumo-arquivo">Aguardando análise.</p>
+          </div>
+          <span id="csv-generico-status" class="period">—</span>
+        </section>
+
+        <section class="cards csv-summary-cards">
+          <article class="metric">
+            <div class="metric-label">REGISTROS NO ARQUIVO</div>
+            <div class="metric-value" id="csv-total-registros">—</div>
+          </article>
+          <article class="metric">
+            <div class="metric-label">REGISTROS VÁLIDOS</div>
+            <div class="metric-value" id="csv-registros-validos">—</div>
+          </article>
+          <article class="metric">
+            <div class="metric-label">COM ERROS</div>
+            <div class="metric-value" id="csv-registros-erros">—</div>
+          </article>
+          <article class="metric">
+            <div class="metric-label">OPERAÇÕES</div>
+            <div class="metric-value" id="csv-total-operacoes">—</div>
+          </article>
+          <article class="metric">
+            <div class="metric-label">MOVIMENTAÇÕES</div>
+            <div class="metric-value" id="csv-total-movimentacoes">—</div>
+          </article>
+        </section>
+
+        <section class="panel csv-accounts-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Reconhecimento das contas</h3>
+              <p>
+                Associação realizada pelo número da conta presente no CSV.
+              </p>
+            </div>
+          </div>
+          <div class="csv-account-summary">
+            <div>
+              <strong id="csv-contas-identificadas">—</strong>
+              <span>Identificadas</span>
+            </div>
+            <div>
+              <strong id="csv-contas-ambiguas">—</strong>
+              <span>Ambíguas</span>
+            </div>
+            <div>
+              <strong id="csv-contas-nao-encontradas">—</strong>
+              <span>Não encontradas</span>
+            </div>
+            <div>
+              <strong id="csv-contas-nao-informadas">—</strong>
+              <span>Não informadas</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel csv-errors-panel" id="csv-generico-erros-painel" hidden>
+          <div class="panel-head">
+            <div>
+              <h3>Erros e pendências</h3>
+              <p>Linhas que precisam de correção no arquivo de origem.</p>
+            </div>
+          </div>
+          <div id="csv-generico-erros-lista" class="csv-errors-list"></div>
+        </section>
+
+        <section class="panel csv-preview-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Pré-visualização dos registros</h3>
+              <p id="csv-generico-preview-info">
+                Campos do modelo universal, sem alteração dos valores originais.
+              </p>
+            </div>
+            <span class="chart-symbol">▤</span>
+          </div>
+          <div class="table-container csv-preview-container">
+            <table class="accounts-table csv-preview-table">
+              <thead id="csv-generico-preview-cabecalho"></thead>
+              <tbody id="csv-generico-preview-corpo">
+                <tr>
+                  <td class="table-empty">Nenhum registro para exibir.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="csv-import-note">
+            Esta análise é somente de leitura. A confirmação/importação
+            financeira não está habilitada nesta versão.
+          </div>
+        </section>
+      </section>
+
+    </div>
+
+    <footer>
+      Trading Manager v{{ version }}
+      <span>Desenvolvido para acompanhamento financeiro e operacional.</span>
+    </footer>
+
+  </main>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/conversor_relatorio_html.js"></script>
+  <script src="/static/js/importacao_csv_generica.js"></script>
+  <script src="/static/js/painel_diario.js"></script>
+  <script src="/static/js/tabela_resultado_historico.js"></script>
+  <script src="/static/js/diagnostico_resultado_historico.js"></script>
+</body>
+</html>

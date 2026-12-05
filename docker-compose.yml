@@ -1,0 +1,29 @@
+services:
+  banco:
+    image: postgres:16
+    container_name: trading_manager_banco
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    volumes:
+      - dados_postgresql:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  aplicacao:
+    build: .
+    container_name: trading_manager_aplicacao
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    depends_on:
+      banco:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  dados_postgresql:

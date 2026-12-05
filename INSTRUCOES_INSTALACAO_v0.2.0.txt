@@ -1,0 +1,46 @@
+TRADING MANAGER v0.2.0 — MÓDULO DE CADASTROS
+================================================
+
+ANTES DE COMEÇAR
+- Feche o servidor do Trading Manager com CTRL+C no PowerShell em que ele estiver rodando.
+- Esta atualização não exige alteração no banco de dados.
+- Não substitua nem apague o arquivo .env.
+- Não substitua nem apague a pasta .venv.
+
+INSTALAÇÃO
+1. Extraia este ZIP em uma pasta temporária.
+2. Copie o arquivo main.py e a pasta app para a pasta principal do projeto:
+   D:\Adriano\Programacao\Python\Trading_Manager
+3. Quando o Windows perguntar, permita substituir os arquivos existentes.
+4. Não copie arquivos .env nem pastas .venv. Este pacote não contém nenhum deles.
+
+COMANDO POWERSHELL (AJUSTE A PASTA DE EXTRAÇÃO SE NECESSÁRIO)
+robocopy "CAMINHO_DA_PASTA_EXTRAIDA" "D:\Adriano\Programacao\Python\Trading_Manager" main.py /XF .env
+
+Para copiar a pasta app, execute:
+robocopy "CAMINHO_DA_PASTA_EXTRAIDA\app" "D:\Adriano\Programacao\Python\Trading_Manager\app" /E /XD __pycache__ .venv
+
+EXECUÇÃO
+1. Abra o PowerShell na pasta do projeto.
+2. Ative o ambiente virtual como de costume:
+   .venv\Scripts\Activate.ps1
+3. Inicie:
+   python executar.py
+4. Acesse:
+   http://127.0.0.1:8000
+5. Clique em "Corretoras, contas e terminais".
+
+ORDEM DE CADASTRO
+1. Cadastre a corretora.
+2. Cadastre a conta vinculada à corretora.
+3. Cadastre o terminal vinculado à conta.
+4. Ao cadastrar o terminal, copie o identificador e o token exibidos na janela. O token puro só aparece uma vez.
+
+IMPORTANTE
+- Não envie senha de negociação.
+- Não envie o token em mensagens ou capturas de tela.
+- O cadastro do terminal ainda não conecta o MT4; isso será desenvolvido depois.
+- Mantenha o Trading Manager acessível somente localmente nesta fase.
+
+VALIDAÇÃO
+Acesse http://127.0.0.1:8000/api/health e confirme que a aplicação está online e o banco está conectado.

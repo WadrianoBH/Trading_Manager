@@ -1,0 +1,16 @@
+ATUALIZACAO IMPORTANTE — LEIA ANTES DE COPIAR ARQUIVOS
+
+1. Pare o servidor atual com CTRL+C.
+2. Faça backup da pasta inteira do projeto.
+3. Preserve seu arquivo .env e a pasta .venv.
+4. Extraia este ZIP em uma pasta temporária.
+5. Copie os arquivos da nova versão para a pasta do projeto, sem substituir .env nem .venv.
+6. Instale a dependência nova: pip install -r requirements.txt
+7. Para o banco existente criado pela v0.1.0, execute UMA VEZ:
+   alembic stamp 0001_fundacao_inicial
+   Esse comando apenas registra a revisão existente; não recria nem altera tabelas.
+8. Não execute novamente sql/001_schema.sql no banco já criado.
+9. Inicie: python -m uvicorn main:app --reload
+10. Valide o dashboard e /api/health.
+
+Não execute migrações Docker no banco PostgreSQL local atual. Docker é uma opção de ambiente separado para testes futuros.

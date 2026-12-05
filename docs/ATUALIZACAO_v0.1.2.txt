@@ -1,0 +1,26 @@
+TRADING MANAGER v0.1.2
+
+Atualização da fundação para preparar a integração MT4/MT5.
+
+ANTES DE ATUALIZAR:
+1. Pare o servidor com CTRL+C.
+2. Faça backup completo da pasta do projeto.
+3. Faça backup PostgreSQL do banco trading_manager.
+4. Preserve o arquivo .env e a pasta .venv.
+
+INSTALAÇÃO SOBRE A v0.1.1:
+1. Copie os arquivos do pacote para a pasta principal do projeto.
+2. Não substitua .env e não copie .venv.
+3. Ative .venv e execute: python -m pip install -r requirements.txt
+4. Confirme: alembic current (deve mostrar 0001_fundacao_inicial).
+5. Execute: alembic upgrade head
+6. Confirme: alembic current (deve mostrar 0002_modelo_operacional).
+7. Inicie: python executar.py
+8. Verifique / e /api/health.
+
+IMPORTANTE:
+- NÃO execute sql/001_schema.sql novamente.
+- NÃO execute alembic stamp novamente na instalação que já foi registrada.
+- NÃO execute downgrade automático.
+- A API de ingestão e os conectores ainda não estão implementados.
+- Não exponha a aplicação à internet.

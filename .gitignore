@@ -1,0 +1,82 @@
+
+# ==================================================
+# TRADING MANAGER - CONTROLE GIT
+# ==================================================
+
+# AMBIENTE PYTHON
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.coverage
+htmlcov/
+
+# SEGREDOS E CONFIGURACOES LOCAIS
+.env
+.env.*
+!.env.example
+!.env.docker.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# BANCO DE DADOS E BACKUPS
+*.dump
+*.backup
+*.backup_*
+*.bak
+*.old
+*.orig
+backup_*/
+backups/
+
+# LOGS E TEMPORARIOS
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# ARQUIVOS COMPACTADOS E COPIAS DE VERSOES
+*.zip
+Trading_Manager_v*/
+
+# BACKUPS DE CODIGO E INTERFACES
+**/*backup*
+**/bkp*.py
+
+# DADOS HISTORICOS DE CONTAS
+ferramentas/pre_visualizacoes*/
+
+# DOCUMENTOS DUPLICADOS
+* (1).*
+
+# ARQUIVOS LOCAIS DO WINDOWS
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# EDITORES
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# BUILD E DISTRIBUICAO
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# CACHE
+.cache/
+
+# DOCUMENTACAO GERADA
+site/
