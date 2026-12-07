@@ -1,4 +1,3 @@
-
 import hashlib
 import hmac
 import json
@@ -186,6 +185,23 @@ def _autenticar_terminal(
     return terminal
 
 
+def _registrar_comunicacao_terminal(conexao, terminal_id: int):
+    """
+    Atualiza a presença do terminal após autenticação válida.
+
+    A comunicação é independente do registro financeiro: eventos duplicados
+    também comprovam que o terminal está comunicando com o servidor.
+    """
+    conexao.execute(
+        text("""
+            UPDATE forex.terminais
+            SET ultima_comunicacao = NOW()
+            WHERE id = :terminal_id
+        """),
+        {"terminal_id": terminal_id},
+    )
+
+
 def _registrar_evento(
     conexao,
     terminal_id: int,
@@ -317,6 +333,12 @@ def receber_evento(
                 credenciais,
             )
 
+            # Comunicação autenticada conta mesmo quando o evento é duplicado.
+            _registrar_comunicacao_terminal(
+                conexao,
+                terminal["terminal_id"],
+            )
+
             evento_id = _registrar_evento(
                 conexao,
                 terminal["terminal_id"],
@@ -406,6 +428,13 @@ def receber_snapshot(
                 snapshot.identificador_conta,
                 snapshot.plataforma,
                 credenciais,
+            )
+
+            # Atualiza a comunicação mesmo quando o snapshot for duplicado.
+            # O histórico financeiro não é alterado neste procedimento.
+            _registrar_comunicacao_terminal(
+                conexao,
+                terminal["terminal_id"],
             )
 
             # BLOCO 3 — Registrar o evento para garantir idempotência.

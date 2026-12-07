@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 from decimal import Decimal
 
@@ -11,8 +10,8 @@ from app.database import obter_mecanismo_banco
 
 roteador = APIRouter(prefix="/api/painel", tags=["Painel"])
 
-# Considera conectado o terminal que enviou snapshot nos últimos 15 segundos.
-INTERVALO_ONLINE_SEGUNDOS = 15
+# Considera conectado o terminal que se comunicou nos últimos 30 segundos.
+INTERVALO_ONLINE_SEGUNDOS = 30
 
 # Moedas que possuem conversão direta conhecida para USD.
 FATORES_CONVERSAO_USD = {
@@ -344,7 +343,7 @@ def obter_resumo_painel():
                         s.recebido_em,
                         CASE
                             WHEN t.ativo = TRUE
-                             AND s.recebido_em >= NOW()
+                             AND t.ultima_comunicacao >= NOW()
                                  - (
                                      :intervalo
                                      * INTERVAL '1 second'
@@ -393,15 +392,13 @@ def obter_resumo_painel():
 
             terminais_online = conexao.execute(
                 text("""
-                    SELECT COUNT(DISTINCT s.terminal_id)
-                    FROM forex.snapshots_contas s
-                    JOIN forex.terminais t
-                        ON t.id = s.terminal_id
+                    SELECT COUNT(DISTINCT t.id)
+                    FROM forex.terminais t
                     JOIN forex.contas a
-                        ON a.id = s.conta_id
+                        ON a.id = t.conta_id
                     WHERE t.ativo = TRUE
                       AND a.ativa = TRUE
-                      AND s.recebido_em >= NOW()
+                      AND t.ultima_comunicacao >= NOW()
                           - (
                               :intervalo
                               * INTERVAL '1 second'
